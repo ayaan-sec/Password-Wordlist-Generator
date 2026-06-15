@@ -1,0 +1,72 @@
+2025-10-15 15:09:45,051 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.7:5000
+2025-10-15 15:09:45,052 - [33mPress CTRL+C to quit[0m
+2025-10-15 15:09:45,053 -  * Restarting with stat
+2025-10-15 15:09:46,963 -  * Debugger is active!
+2025-10-15 15:09:46,969 -  * Debugger PIN: 203-290-191
+2025-10-15 15:10:54,321 - 127.0.0.1 - - [15/Oct/2025 15:10:54] "GET / HTTP/1.1" 200 -
+2025-10-15 15:10:54,633 - 127.0.0.1 - - [15/Oct/2025 15:10:54] "GET /static/style.css HTTP/1.1" 200 -
+2025-10-15 15:10:56,560 - 127.0.0.1 - - [15/Oct/2025 15:10:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-15 15:11:27,238 - IP: 127.0.0.1 | URL: https://www.reva.edu.in/ | Auth: I do...
+2025-10-15 15:11:31,666 - IP: 127.0.0.1 | URL: https://www.reva.edu.in/ | Auth: I do...
+2025-10-15 15:11:56,645 - 127.0.0.1 - - [15/Oct/2025 15:11:56] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-15 15:12:01,227 - 127.0.0.1 - - [15/Oct/2025 15:12:01] "[35m[1mPOST /analyze HTTP/1.1[0m" 500 -
+2025-10-15 15:15:20,204 -  * Detected change in '/home/deeto/Desktop/M_Project/app.py', reloading
+2025-10-15 15:15:21,249 -  * Restarting with stat
+2025-10-15 15:15:21,560 -  * Debugger is active!
+2025-10-15 15:15:21,563 -  * Debugger PIN: 203-290-191
+2025-10-17 04:42:25,588 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.49.26.48:5000
+2025-10-17 04:42:25,588 - [33mPress CTRL+C to quit[0m
+2025-10-17 04:42:25,604 -  * Restarting with watchdog (inotify)
+2025-10-17 04:42:25,942 -  * Debugger is active!
+2025-10-17 04:42:25,952 -  * Debugger PIN: 659-642-245
+2025-10-17 04:43:10,398 - 127.0.0.1 - - [17/Oct/2025 04:43:10] "GET / HTTP/1.1" 200 -
+2025-10-17 04:43:10,899 - 127.0.0.1 - - [17/Oct/2025 04:43:10] "GET /static/style.css HTTP/1.1" 200 -
+2025-10-17 04:43:11,548 - 127.0.0.1 - - [17/Oct/2025 04:43:11] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-10-17 04:43:39,202 - IP: 127.0.0.1 | Names: 2 | Words: 1
+2025-10-17 04:43:39,217 - 127.0.0.1 - - [17/Oct/2025 04:43:39] "POST /generate HTTP/1.1" 200 -
+2025-10-17 04:44:07,392 - IP: 127.0.0.1 | Names: 2 | Words: 1
+2025-10-17 04:44:07,405 - 127.0.0.1 - - [17/Oct/2025 04:44:07] "POST /generate HTTP/1.1" 200 -
+2025-11-10 03:38:54,996 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.42.1.158:5000
+2025-11-10 03:38:54,996 - [33mPress CTRL+C to quit[0m
+2025-11-10 03:38:55,009 -  * Restarting with watchdog (inotify)
+2025-11-10 03:38:55,270 -  * Debugger is active!
+2025-11-10 03:38:55,280 -  * Debugger PIN: 469-229-551
+2025-11-10 03:39:14,572 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.42.1.158:5000
+2025-11-10 03:39:14,572 - [33mPress CTRL+C to quit[0m
+2025-11-10 03:39:14,580 -  * Restarting with watchdog (inotify)
+2025-11-10 03:39:14,838 -  * Debugger is active!
+2025-11-10 03:39:14,843 -  * Debugger PIN: 469-229-551
+2025-11-10 03:40:25,752 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.42.1.158:5000
+2025-11-10 03:40:25,753 - [33mPress CTRL+C to quit[0m
+2025-11-10 03:40:25,761 -  * Restarting with watchdog (inotify)
+2025-11-10 03:40:26,032 -  * Debugger is active!
+2025-11-10 03:40:26,036 -  * Debugger PIN: 469-229-551
+2025-11-10 03:40:36,625 - 127.0.0.1 - - [10/Nov/2025 03:40:36] "GET / HTTP/1.1" 200 -
+2025-11-10 03:40:36,887 - 127.0.0.1 - - [10/Nov/2025 03:40:36] "GET /static/style.css HTTP/1.1" 200 -
+2025-11-10 03:40:37,118 - 127.0.0.1 - - [10/Nov/2025 03:40:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-10 03:41:26,356 - IP: 127.0.0.1 | Names: 2 | Words: 2
+2025-11-10 03:41:26,366 - 127.0.0.1 - - [10/Nov/2025 03:41:26] "POST /generate HTTP/1.1" 200 -
+2025-11-10 03:41:29,683 - 127.0.0.1 - - [10/Nov/2025 03:41:29] "GET /download/txt HTTP/1.1" 200 -
+2025-11-10 03:42:57,144 - IP: 127.0.0.1 | Names: 2 | Words: 3
+2025-11-10 03:42:57,159 - 127.0.0.1 - - [10/Nov/2025 03:42:57] "POST /generate HTTP/1.1" 200 -
+2025-11-10 03:43:07,679 - 127.0.0.1 - - [10/Nov/2025 03:43:07] "GET /download/csv HTTP/1.1" 200 -
+2025-11-10 03:43:11,051 - 127.0.0.1 - - [10/Nov/2025 03:43:11] "GET /download/txt HTTP/1.1" 200 -
+2025-11-10 03:49:32,082 - 127.0.0.1 - - [10/Nov/2025 03:49:32] "GET / HTTP/1.1" 200 -
+2025-11-10 03:49:32,289 - 127.0.0.1 - - [10/Nov/2025 03:49:32] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+2025-11-10 03:50:39,049 - IP: 127.0.0.1 | Names: 1 | Words: 1
+2025-11-10 03:50:39,064 - 127.0.0.1 - - [10/Nov/2025 03:50:39] "POST /generate HTTP/1.1" 200 -

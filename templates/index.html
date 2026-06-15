@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Wordlist Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Password Wordlist Generator</h1>
+            <p>Generate targeted password wordlists from names and keywords</p>
+        </header>
+
+        <div class="form-section">
+            <form id="generatorForm">
+                <div class="input-group">
+                    <label for="names">Names & Personal Info:</label>
+                    <textarea id="names" name="names" placeholder="Enter names, usernames, company names, pet names, etc.
+Example: john smith johndoe acme corp fluffy"></textarea>
+                    <small class="input-help">Enter names, usernames, company names, or any personal information that might be used in passwords</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="words">Keywords & Interests:</label>
+                    <textarea id="words" name="words" placeholder="Enter keywords, interests, hobbies, locations, etc.
+Example: football manchester 2024 security admin"></textarea>
+                    <small class="input-help">Enter keywords, hobbies, interests, locations, or other words that might be relevant</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="complexityLevel">Complexity Level:</label>
+                    <div class="slider-container">
+                        <span class="slider-label">Simple</span>
+                        <input type="range" id="complexityLevel" name="complexityLevel" min="0" max="1" step="0.1" value="0.5">
+                        <span class="slider-label">Complex</span>
+                    </div>
+                    <div class="slider-value">Current: <span id="complexityValue">0.5</span></div>
+                    <small class="input-help">Higher complexity generates more variations and longer passwords</small>
+                </div>
+
+                <div class="warning-section">
+                    <h3>⚠️ Ethical Use Only</h3>
+                    <p>This tool is for legitimate security testing purposes only. Only use on systems you own or have explicit permission to test.</p>
+                </div>
+
+                <button type="submit" id="generateBtn">Generate Wordlist</button>
+            </form>
+        </div>
+
+        <div id="loadingSection" class="loading-section" style="display: none;">
+            <div class="spinner"></div>
+            <p>Generating password wordlist...</p>
+        </div>
+
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2>Generated Wordlist</h2>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Passwords:</span>
+                    <span id="totalPasswords">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Length:</span>
+                    <span id="avgLength">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">With Numbers:</span>
+                    <span id="withNumbers">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">With Symbols:</span>
+                    <span id="withSymbols">-</span>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <h3>Password Preview (First 100)</h3>
+                <div id="passwordPreview" class="password-list"></div>
+            </div>
+
+            <div class="download-section">
+                <h3>Download Complete Wordlist</h3>
+                <div class="download-buttons">
+                    <button onclick="downloadResults('txt')" class="download-btn">
+                        📄 Download TXT Wordlist
+                    </button>
+                    <button onclick="downloadResults('csv')" class="download-btn">
+                        📊 Download CSV Report
+                    </button>
+                    <button onclick="downloadResults('json')" class="download-btn">
+                        📋 Download JSON Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorSection" class="error-section" style="display: none;">
+            <h3>Error</h3>
+            <p id="errorMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        // Update slider value display
+        const complexitySlider = document.getElementById('complexityLevel');
+        const complexityValue = document.getElementById('complexityValue');
+        const generateBtn = document.getElementById('generateBtn');
+
+        complexitySlider.addEventListener('input', function() {
+            complexityValue.textContent = this.value;
+        });
+
+        // Form validation
+        function validateForm() {
+            const names = document.getElementById('names').value.trim();
+            const words = document.getElementById('words').value.trim();
+            return names.length > 0 || words.length > 0;
+        }
+
+        // Check form validity on input
+        document.getElementById('names').addEventListener('input', updateButtonState);
+        document.getElementById('words').addEventListener('input', updateButtonState);
+
+        function updateButtonState() {
+            generateBtn.disabled = !validateForm();
+        }
+
+        // Form submission
+        document.getElementById('generatorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showError('Please enter at least some names or words to generate passwords from.');
+                return;
+            }
+
+            const formData = {
+                names: document.getElementById('names').value.trim(),
+                words: document.getElementById('words').value.trim(),
+                complexity_level: parseFloat(document.getElementById('complexityLevel').value)
+            };
+
+            // Show loading
+            document.getElementById('loadingSection').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(data);
+                } else {
+                    showError(data.error || 'An error occurred while generating the wordlist');
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            } finally {
+                document.getElementById('loadingSection').style.display = 'none';
+            }
+        });
+
+        function displayResults(data) {
+            // Update stats
+            document.getElementById('totalPasswords').textContent = data.analysis.total_passwords.toLocaleString();
+            document.getElementById('avgLength').textContent = data.analysis.avg_length;
+            document.getElementById('withNumbers').textContent = data.analysis.has_numbers_percent + '%';
+            document.getElementById('withSymbols').textContent = data.analysis.has_symbols_percent + '%';
+
+            // Display password preview
+            const passwordPreview = document.getElementById('passwordPreview');
+            passwordPreview.innerHTML = data.passwords.map(password => 
+                `<div class="password-item">${password}</div>`
+            ).join('');
+
+            document.getElementById('resultsSection').style.display = 'block';
+        }
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorSection').style.display = 'block';
+        }
+
+        function downloadResults(format) {
+            window.open(`/download/${format}`, '_blank');
+        }
+
+        // Initial button state
+        updateButtonState();
+    </script>
+</body>
+</html>
